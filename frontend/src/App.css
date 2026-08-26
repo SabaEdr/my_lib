@@ -1,0 +1,1215 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --primary: #4f46e5;
+  --primary-dark: #4338ca;
+  --primary-light: #eef2ff;
+
+  --success: #16a34a;
+  --success-light: #dcfce7;
+
+  --danger: #dc2626;
+  --danger-light: #fee2e2;
+
+  --warning: #d97706;
+  --warning-light: #fef3c7;
+
+  --dark: #0f172a;
+  --text: #1e293b;
+  --muted: #64748b;
+
+  --border: #e2e8f0;
+  --background: #f8fafc;
+  --white: #ffffff;
+
+  --radius: 14px;
+}
+
+
+/* =========================
+   Global
+========================= */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family:
+    Inter,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Arial,
+    sans-serif;
+
+  background: var(--background);
+  color: var(--text);
+}
+
+button,
+input,
+select {
+  font-family: inherit;
+}
+
+button {
+  border: none;
+  padding: 10px 18px;
+  border-radius: 9px;
+
+  cursor: pointer;
+
+  background: var(--primary);
+  color: white;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  transition:
+    background 0.2s,
+    transform 0.15s,
+    box-shadow 0.2s;
+}
+
+button:hover {
+  background: var(--primary-dark);
+
+  transform: translateY(-1px);
+
+  box-shadow:
+    0 4px 12px rgba(79, 70, 229, 0.25);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+
+/* =========================
+   App
+========================= */
+
+.app {
+  display: flex;
+  min-height: 100vh;
+}
+
+
+/* =========================
+   Sidebar
+========================= */
+
+.sidebar {
+  width: 250px;
+  min-height: 100vh;
+
+  background:
+    linear-gradient(
+      180deg,
+      #0f172a 0%,
+      #111827 100%
+    );
+
+  color: white;
+
+  padding: 28px 16px;
+
+  position: fixed;
+
+  left: 0;
+  top: 0;
+
+  box-shadow:
+    4px 0 20px rgba(15, 23, 42, 0.08);
+
+  z-index: 10;
+}
+
+.sidebar h2 {
+  margin: 0 12px 40px;
+
+  font-size: 21px;
+  font-weight: 700;
+
+  letter-spacing: -0.3px;
+}
+
+.sidebar nav {
+  display: flex;
+  flex-direction: column;
+
+  gap: 7px;
+}
+
+.sidebar a {
+  display: flex;
+  align-items: center;
+
+  color: #94a3b8;
+
+  text-decoration: none;
+
+  padding: 13px 15px;
+
+  border-radius: 10px;
+
+  font-size: 14px;
+  font-weight: 500;
+
+  transition:
+    background 0.2s,
+    color 0.2s,
+    transform 0.2s;
+}
+
+.sidebar a:hover {
+  background: rgba(255, 255, 255, 0.07);
+
+  color: white;
+
+  transform: translateX(2px);
+}
+
+.sidebar a.active {
+  background:
+    linear-gradient(
+      135deg,
+      #4f46e5,
+      #6366f1
+    );
+
+  color: white;
+
+  box-shadow:
+    0 5px 15px rgba(79, 70, 229, 0.3);
+}
+
+
+/* =========================
+   Content
+========================= */
+
+.content {
+  flex: 1;
+
+  margin-left: 250px;
+
+  padding: 40px;
+
+  max-width: 1700px;
+}
+
+
+/* =========================
+   Page Header
+========================= */
+
+.page-header {
+  display: flex;
+
+  justify-content: space-between;
+  align-items: center;
+
+  margin-bottom: 30px;
+}
+
+.page-header h1 {
+  margin: 0 0 7px;
+
+  font-size: 30px;
+  font-weight: 750;
+
+  letter-spacing: -0.7px;
+}
+
+.page-header p {
+  margin: 0;
+
+  color: var(--muted);
+
+  font-size: 14px;
+}
+
+
+/* =========================
+   Cards
+========================= */
+
+.card {
+  background: var(--white);
+
+  padding: 24px;
+
+  margin-bottom: 18px;
+
+  border-radius: var(--radius);
+
+  border: 1px solid var(--border);
+
+  box-shadow:
+    0 4px 15px rgba(15, 23, 42, 0.04);
+
+  transition:
+    box-shadow 0.2s,
+    transform 0.2s;
+}
+
+.card:hover {
+  box-shadow:
+    0 8px 25px rgba(15, 23, 42, 0.07);
+}
+
+
+/* =========================
+   Statistics
+========================= */
+
+.stats {
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, 1fr);
+
+  gap: 18px;
+
+  margin-top: 30px;
+}
+
+.stats .card {
+  margin: 0;
+
+  position: relative;
+
+  overflow: hidden;
+}
+
+.stats .card::after {
+  content: "";
+
+  position: absolute;
+
+  width: 80px;
+  height: 80px;
+
+  right: -25px;
+  bottom: -25px;
+
+  border-radius: 50%;
+
+  background: var(--primary-light);
+}
+
+.stats .card h3 {
+  margin: 0;
+
+  font-size: 13px;
+
+  font-weight: 600;
+
+  color: var(--muted);
+}
+
+.stats .card p {
+  font-size: 32px;
+
+  font-weight: 750;
+
+  margin: 12px 0 0;
+
+  letter-spacing: -1px;
+}
+
+
+/* =========================
+   Books Grid
+========================= */
+
+.books-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(
+      auto-fill,
+      minmax(280px, 1fr)
+    );
+
+  gap: 20px;
+}
+
+
+/* =========================
+   Book / Member / Loan Card
+========================= */
+
+.book-card {
+  background: var(--white);
+
+  padding: 23px;
+
+  border-radius: var(--radius);
+
+  border: 1px solid var(--border);
+
+  box-shadow:
+    0 4px 15px rgba(15, 23, 42, 0.04);
+
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s,
+    border-color 0.2s;
+}
+
+.book-card:hover {
+  transform: translateY(-3px);
+
+  border-color: #c7d2fe;
+
+  box-shadow:
+    0 10px 25px rgba(15, 23, 42, 0.08);
+}
+
+.book-card h2 {
+  margin: 0 0 18px;
+
+  font-size: 19px;
+
+  font-weight: 700;
+
+  letter-spacing: -0.3px;
+}
+
+.book-card p {
+  color: var(--muted);
+
+  font-size: 14px;
+
+  line-height: 1.6;
+}
+
+.book-card strong {
+  color: var(--text);
+}
+
+.book-card button {
+  margin-right: 8px;
+}
+
+
+/* =========================
+   Delete Button
+========================= */
+
+.delete-button {
+  background: var(--danger);
+}
+
+.delete-button:hover {
+  background: #b91c1c;
+
+  box-shadow:
+    0 4px 12px rgba(220, 38, 38, 0.25);
+}
+
+
+/* =========================
+   Forms
+========================= */
+
+.book-form {
+  background: var(--white);
+
+  padding: 28px;
+
+  border-radius: var(--radius);
+
+  margin-bottom: 30px;
+
+  max-width: 650px;
+
+  border: 1px solid var(--border);
+
+  box-shadow:
+    0 6px 20px rgba(15, 23, 42, 0.05);
+}
+
+.book-form h2 {
+  margin: 0 0 22px;
+
+  font-size: 20px;
+}
+
+.book-form input,
+.book-form select {
+  width: 100%;
+
+  padding: 13px 14px;
+
+  margin-bottom: 13px;
+
+  border: 1px solid #cbd5e1;
+
+  border-radius: 9px;
+
+  font-size: 14px;
+
+  background: white;
+
+  color: var(--text);
+
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.book-form input::placeholder {
+  color: #94a3b8;
+}
+
+.book-form input:focus,
+.book-form select:focus {
+  outline: none;
+
+  border-color: var(--primary);
+
+  box-shadow:
+    0 0 0 3px
+    rgba(79, 70, 229, 0.12);
+}
+
+.book-form button {
+  margin-right: 8px;
+}
+
+
+/* =========================
+   Search
+========================= */
+
+.search-box {
+  margin-bottom: 25px;
+
+  position: relative;
+}
+
+.search-box input {
+  width: 100%;
+
+  padding: 14px 17px;
+
+  border: 1px solid var(--border);
+
+  border-radius: 10px;
+
+  font-size: 14px;
+
+  background: white;
+
+  color: var(--text);
+
+  box-shadow:
+    0 3px 10px rgba(15, 23, 42, 0.03);
+
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.search-box input:focus {
+  outline: none;
+
+  border-color: var(--primary);
+
+  box-shadow:
+    0 0 0 3px
+    rgba(79, 70, 229, 0.1);
+}
+
+
+/* =========================
+   Dashboard
+========================= */
+
+.dashboard-section {
+  margin-top: 40px;
+}
+
+.dashboard-section h2 {
+  margin-bottom: 20px;
+
+  font-size: 20px;
+}
+
+
+/* =========================
+   Loan Filters
+========================= */
+
+.loan-filters {
+  display: flex;
+
+  gap: 10px;
+
+  margin: 20px 0 25px;
+
+  flex-wrap: wrap;
+
+  padding: 6px;
+
+  background: #f1f5f9;
+
+  width: fit-content;
+
+  border-radius: 11px;
+}
+
+.filter-button {
+  padding: 9px 16px;
+
+  border: none;
+
+  border-radius: 8px;
+
+  background: transparent;
+
+  color: #64748b;
+
+  cursor: pointer;
+
+  font-size: 13px;
+
+  font-weight: 600;
+
+  box-shadow: none;
+}
+
+.filter-button:hover {
+  background: white;
+
+  color: var(--text);
+
+  box-shadow:
+    0 2px 8px rgba(15, 23, 42, 0.06);
+
+  transform: none;
+}
+
+.filter-button.active {
+  background: white;
+
+  color: var(--primary);
+
+  border: none;
+
+  box-shadow:
+    0 3px 10px rgba(15, 23, 42, 0.08);
+
+  transform: none;
+}
+
+
+/* =========================
+   Overdue
+========================= */
+
+.overdue-warning {
+  margin: 16px 0;
+
+  padding: 13px 15px;
+
+  border-radius: 9px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #fff7ed,
+      #ffedd5
+    );
+
+  color: #c2410c;
+
+  font-weight: 700;
+
+  border: 1px solid #fed7aa;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 8px;
+}
+
+.overdue-warning small {
+  font-weight: 500;
+
+  color: #9a3412;
+}
+
+
+/* =========================
+   Status
+========================= */
+
+.status-badge {
+  display: inline-flex;
+
+  align-items: center;
+
+  padding: 5px 10px;
+
+  border-radius: 20px;
+
+  font-size: 12px;
+
+  font-weight: 700;
+}
+
+.status-borrowed {
+  background: var(--primary-light);
+
+  color: var(--primary);
+}
+
+.status-returned {
+  background: var(--success-light);
+
+  color: var(--success);
+}
+
+.status-overdue {
+  background: var(--danger-light);
+
+  color: var(--danger);
+}
+
+
+/* =========================
+   Empty State
+========================= */
+
+.card h3 {
+  margin-top: 0;
+}
+
+.card p {
+  color: var(--muted);
+}
+
+
+/* =========================
+   Responsive
+========================= */
+
+@media (max-width: 1100px) {
+
+  .stats {
+    grid-template-columns:
+      repeat(2, 1fr);
+  }
+
+}
+
+
+@media (max-width: 768px) {
+
+  .sidebar {
+    width: 100%;
+
+    min-height: auto;
+
+    position: relative;
+
+    padding: 18px;
+  }
+
+  .sidebar h2 {
+    margin-bottom: 20px;
+  }
+
+  .sidebar nav {
+    flex-direction: row;
+
+    flex-wrap: wrap;
+
+    gap: 6px;
+  }
+
+  .sidebar a {
+    padding: 10px 12px;
+  }
+
+  .app {
+    flex-direction: column;
+  }
+
+  .content {
+    margin-left: 0;
+
+    padding: 22px 18px;
+  }
+
+  .stats {
+    grid-template-columns: 1fr;
+  }
+
+  .page-header {
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: 15px;
+  }
+
+  .page-header button {
+    width: 100%;
+  }
+
+  .books-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .loan-filters {
+    width: 100%;
+  }
+
+  .filter-button {
+    flex: 1;
+  }
+
+}
+/* =========================
+   Book Inventory
+========================= */
+
+.inventory {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+
+  margin: 20px 0;
+}
+
+.inventory-item {
+  padding: 12px 8px;
+
+  border-radius: 9px;
+
+  background: #f1f5f9;
+
+  text-align: center;
+}
+
+.inventory-item span {
+  display: block;
+
+  font-size: 11px;
+
+  color: #64748b;
+
+  margin-bottom: 5px;
+
+  font-weight: 600;
+
+  text-transform: uppercase;
+}
+
+.inventory-item strong {
+  font-size: 20px;
+
+  color: #1e293b;
+}
+
+.inventory-item.borrowed {
+  background: #eef2ff;
+}
+
+.inventory-item.borrowed strong {
+  color: #4f46e5;
+}
+
+.inventory-item.available {
+  background: #ecfdf5;
+}
+
+.inventory-item.available strong {
+  color: #16a34a;
+}
+
+
+/* =========================
+   Dashboard
+========================= */
+
+.loan-card {
+  transition: 0.2s;
+}
+
+.loan-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+}
+
+.loan-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.loan-card-header h3 {
+  margin: 0 0 8px;
+}
+
+.loan-card-header p {
+  margin: 0;
+  color: #64748b;
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.status-badge.borrowed {
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+.status-badge.returned {
+  background: #ecfdf5;
+  color: #16a34a;
+}
+
+.status-badge.overdue {
+  background: #fef2f2;
+  color: #dc2626;
+}
+
+.loan-info {
+  display: flex;
+  gap: 25px;
+  margin-top: 18px;
+  padding-top: 15px;
+  border-top: 1px solid #e2e8f0;
+  color: #64748b;
+  font-size: 14px;
+}
+
+.loan-info strong {
+  color: #334155;
+}
+
+@media (max-width: 768px) {
+
+  .loan-card-header {
+    flex-direction: column;
+  }
+
+  .loan-info {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+}
+
+.status-overdue {
+  background: #fef2f2;
+  color: #dc2626;
+}
+
+.status-borrowed {
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+.status-returned {
+  background: #ecfdf5;
+  color: #16a34a;
+}
+
+/* Books Toolbar */
+
+.books-toolbar {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.books-toolbar .search-box {
+  flex: 1;
+  margin-bottom: 0;
+}
+
+.books-toolbar .search-box input {
+  margin-bottom: 0;
+}
+
+.sort-select {
+  min-width: 220px;
+  padding: 14px 16px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: white;
+  font-size: 14px;
+  color: #1e293b;
+  cursor: pointer;
+}
+
+.sort-select:focus {
+  outline: none;
+  border-color: #2563eb;
+}
+
+.results-count {
+  color: #64748b;
+  font-size: 14px;
+  margin: 10px 0 20px;
+}
+
+.book-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.book-actions button {
+  flex: 1;
+}
+
+@media (max-width: 768px) {
+
+  .books-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .sort-select {
+    width: 100%;
+  }
+
+}
+
+
+/* =========================
+   Members
+========================= */
+
+.member-card {
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.member-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+.member-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.member-card-header h2 {
+  margin-bottom: 6px;
+}
+
+.member-card-header p {
+  margin-top: 0;
+}
+
+.member-alert {
+  font-size: 22px;
+}
+
+.member-mini-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.member-mini-stats div {
+  background: #f8fafc;
+  border-radius: 8px;
+  padding: 10px;
+  text-align: center;
+}
+
+.member-mini-stats span {
+  display: block;
+  color: #64748b;
+  font-size: 12px;
+  margin-bottom: 5px;
+}
+
+.member-mini-stats strong {
+  font-size: 20px;
+}
+
+.text-danger {
+  color: #dc2626;
+}
+
+.member-card-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.member-card-actions button {
+  flex: 1;
+}
+
+/* =========================
+   Member Details
+========================= */
+
+.member-details {
+  background: white;
+  padding: 25px;
+  border-radius: 14px;
+  margin-bottom: 30px;
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.07);
+}
+
+.member-details > .page-header {
+  margin-bottom: 25px;
+}
+
+.member-details h2 {
+  margin-bottom: 8px;
+}
+
+.member-details h3 {
+  margin-top: 30px;
+  margin-bottom: 15px;
+}
+
+/* =========================
+   Member Statistics
+========================= */
+
+.member-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin: 25px 0;
+}
+
+.member-stat-card {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 18px;
+}
+
+.member-stat-card span {
+  display: block;
+  color: #64748b;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.member-stat-card strong {
+  font-size: 28px;
+}
+
+.member-stat-card.overdue-stat {
+  background: #fef2f2;
+  border-color: #fecaca;
+}
+
+.member-stat-card.overdue-stat strong {
+  color: #dc2626;
+}
+
+/* =========================
+   Member Loans
+========================= */
+
+.member-loans {
+  display: grid;
+  gap: 15px;
+}
+
+.member-loan-card {
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 18px;
+  background: #f8fafc;
+}
+
+.member-loan-card.overdue-loan {
+  border-color: #fecaca;
+  background: #fff7f7;
+}
+
+.loan-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 12px;
+}
+
+.loan-card-header h3 {
+  margin: 0;
+}
+
+/* =========================
+   Status
+========================= */
+
+.status-badge {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.status-borrowed {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.status-returned {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.status-overdue {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+/* =========================
+   Responsive
+========================= */
+
+@media (max-width: 768px) {
+
+  .member-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .member-mini-stats {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .loan-card-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+}
