@@ -4,6 +4,6 @@ from .views import LoanViewSet
 
 router = DefaultRouter()
 
-router.register(r'loans', LoanViewSet)
+router.register(r'', LoanViewSet)
 
 urlpatterns = router.urls

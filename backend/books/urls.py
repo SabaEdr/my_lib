@@ -3,6 +3,6 @@ from .views import BookViewSet
 
 router = DefaultRouter()
 
-router.register(r'books', BookViewSet)
+router.register(r'', BookViewSet)
 
 urlpatterns = router.urls
